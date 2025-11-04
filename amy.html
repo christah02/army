@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Army Personnel Children Registration</title>
+    <style>
+        :root {
+            --army-green: #2c4c3b;
+            --army-tan: #a68a64;
+            --army-dark: #1a1a1a;
+            --army-light: #f4f4f4;
+            --accent: #d4af37;
+            --success: #4CAF50;
+            --danger: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--army-dark);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--army-dark);
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .cta-button {
+            background-color: var(--army-green);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #1e3528;
+        }
+        
+        /* Page Container */
+        .page {
+            display: none;
+            padding: 2rem 0;
+            min-height: calc(100vh - 180px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Registration Form */
+        .registration-section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--army-dark);
+            font-size: 2rem;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--army-light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--army-dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .submit-btn {
+            background-color: var(--army-green);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1e3528;
+        }
+        
+        /* Login Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .login-modal {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--army-dark);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-btn {
+            background-color: var(--army-green);
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: #1e3528;
+        }
+        
+        .login-error {
+            color: var(--danger);
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        /* Admin Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--army-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--army-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            color: var(--army-dark);
+            font-weight: 600;
+        }
+        
+        .data-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .export-btn {
+            background-color: var(--army-green);
+            color: white;
+        }
+        
+        .export-btn:hover {
+            background-color: #1e3528;
+        }
+        
+        .clear-btn {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .clear-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        .registrations-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--army-green);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-deceased {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background-color: var(--success);
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            display: flex;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--army-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .data-actions {
+                flex-direction: column;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">ARMY</div>
+                    <h1>Children Registration</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a id="nav-register">Register Child</a></li>
+                        <li><a id="nav-admin">Admin Panel</a></li>
+                    </ul>
+                </nav>
+                <button class="cta-button" id="login-btn">Admin Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-text">Registration successful!</span>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <button class="close-btn" id="close-login">&times;</button>
+            </div>
+            <form class="login-form" id="admin-login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <div class="login-error" id="login-error">
+                    Invalid username or password. Please try again.
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div class="page active" id="register-page">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Register Your Child</h2>
+                    <p>For children of active and deceased military personnel. Complete the form below to register your child for our programs.</p>
+                </div>
+            </div>
+
+            <section class="registration-section">
+                <div class="form-container">
+                    <form id="registration-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="childFirstName">Child's First Name</label>
+                                <input type="text" id="childFirstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="childLastName">Child's Last Name</label>
+                                <input type="text" id="childLastName" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="childDob">Child's Date of Birth</label>
+                                <input type="date" id="childDob" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="childGender">Child's Gender</label>
+                                <select id="childGender" class="form-control" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Parent Status</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="parent-active" name="parentStatus" value="active" checked>
+                                    <label for="parent-active">Active Service</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="parent-deceased" name="parentStatus" value="deceased">
+                                    <label for="parent-deceased">Deceased</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="active-parent-fields">
+                            <div class="form-group">
+                                <label for="parentName">Parent's Full Name</label>
+                                <input type="text" id="parentName" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="parentRank">Parent's Rank</label>
+                                    <input type="text" id="parentRank" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="parentUnit">Parent's Unit</label>
+                                    <input type="text" id="parentUnit" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="parentEmail">Parent's Email</label>
+                                    <input type="email" id="parentEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="parentPhone">Parent's Phone</label>
+                                    <input type="tel" id="parentPhone" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="deceased-parent-fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="deceasedParentName">Deceased Parent's Full Name</label>
+                                <input type="text" id="deceasedParentName" class="form-control">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="deceasedParentRank">Deceased Parent's Rank</label>
+                                    <input type="text" id="deceasedParentRank" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="deceasedParentUnit">Deceased Parent's Unit</label>
+                                    <input type="text" id="deceasedParentUnit" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dateOfDeath">Date of Death</label>
+                                <input type="date" id="dateOfDeath" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="circumstances">Circumstances of Death</label>
+                                <select id="circumstances" class="form-control">
+                                    <option value="">Select Circumstances</option>
+                                    <option value="combat">Killed in Action</option>
+                                    <option value="training">Training Accident</option>
+                                    <option value="illness">Illness/Disease</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="guardianName">Guardian's Full Name</label>
+                                <input type="text" id="guardianName" class="form-control">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="guardianEmail">Guardian's Email</label>
+                                    <input type="email" id="guardianEmail" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="guardianPhone">Guardian's Phone</label>
+                                    <input type="tel" id="guardianPhone" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="guardianRelationship">Relationship to Child</label>
+                                <input type="text" id="guardianRelationship" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="emergencyContact">Emergency Contact (Name & Phone)</label>
+                            <input type="text" id="emergencyContact" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="medicalInfo">Medical Information/Allergies</label>
+                            <textarea id="medicalInfo" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Submit Registration</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div class="page" id="admin-page">
+        <div class="container">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h2 class="section-title">Admin Dashboard</h2>
+                    <div class="admin-info">
+                        <div class="admin-avatar" id="admin-avatar">A</div>
+                        <span id="admin-welcome">Welcome, Admin</span>
+                        <button class="logout-btn" id="logout-btn">Logout</button>
+                    </div>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3 id="total-registrations">0</h3>
+                        <p>Total Registrations</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="active-parents">0</h3>
+                        <p>Active Service Parents</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="deceased-parents">0</h3>
+                        <p>Deceased Parents</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="this-month">0</h3>
+                        <p>This Month</p>
+                    </div>
+                </div>
+                
+                <div class="data-actions">
+                    <button class="action-btn export-btn" id="export-data">Export Data as CSV</button>
+                    <button class="action-btn clear-btn" id="clear-data">Clear All Data</button>
+                </div>
+                
+                <div class="registrations-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Child Name</th>
+                                <th>Date of Birth</th>
+                                <th>Parent Status</th>
+                                <th>Parent Name</th>
+                                <th>Parent Rank</th>
+                                <th>Contact</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrations-table-body">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Programs</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Eligibility</a></li>
+                        <li><a href="#">Benefits</a></li>
+                        <li><a href="#">Forms</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Phone: 1-800-ARMY-KIDS</li>
+                        <li>Email: family.support@army.mil</li>
+                        <li>Address: 123 Family Support Way, Washington DC</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Army Children Registration System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data storage and management
+        let registrations = JSON.parse(localStorage.getItem('armyChildrenRegistrations')) || [];
+        
+        // Admin credentials (in a real app, this would be handled server-side)
+        const adminCredentials = {
+            username: "admin",
+            password: "army123"
+        };
+        
+        // DOM Elements
+        const registerPage = document.getElementById('register-page');
+        const adminPage = document.getElementById('admin-page');
+        const navRegister = document.getElementById('nav-register');
+        const navAdmin = document.getElementById('nav-admin');
+        const loginBtn = document.getElementById('login-btn');
+        const loginModal = document.getElementById('login-modal');
+        const closeLogin = document.getElementById('close-login');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const loginError = document.getElementById('login-error');
+        const logoutBtn = document.getElementById('logout-btn');
+        const adminAvatar = document.getElementById('admin-avatar');
+        const adminWelcome = document.getElementById('admin-welcome');
+        const registrationForm = document.getElementById('registration-form');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const exportBtn = document.getElementById('export-data');
+        const clearBtn = document.getElementById('clear-data');
+        const registrationsTableBody = document.getElementById('registrations-table-body');
+        const totalRegistrations = document.getElementById('total-registrations');
+        const activeParents = document.getElementById('active-parents');
+        const deceasedParents = document.getElementById('deceased-parents');
+        const thisMonth = document.getElementById('this-month');
+        
+        // Parent status radio buttons
+        const parentStatusRadios = document.querySelectorAll('input[name="parentStatus"]');
+        const activeParentFields = document.getElementById('active-parent-fields');
+        const deceasedParentFields = document.getElementById('deceased-parent-fields');
+        
+        // Check if user is already logged in
+        let isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+        
+        // Toggle form fields based on parent status
+        parentStatusRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'active') {
+                    activeParentFields.style.display = 'block';
+                    deceasedParentFields.style.display = 'none';
+                    
+                    // Set required attributes
+                    document.getElementById('parentName').required = true;
+                    document.getElementById('parentRank').required = true;
+                    document.getElementById('parentUnit').required = true;
+                    document.getElementById('parentEmail').required = true;
+                    document.getElementById('parentPhone').required = true;
+                    
+                    // Remove required from deceased parent fields
+                    document.getElementById('deceasedParentName').required = false;
+                    document.getElementById('deceasedParentRank').required = false;
+                    document.getElementById('deceasedParentUnit').required = false;
+                    document.getElementById('dateOfDeath').required = false;
+                    document.getElementById('guardianName').required = false;
+                    document.getElementById('guardianEmail').required = false;
+                    document.getElementById('guardianPhone').required = false;
+                    document.getElementById('guardianRelationship').required = false;
+                } else {
+                    activeParentFields.style.display = 'none';
+                    deceasedParentFields.style.display = 'block';
+                    
+                    // Remove required from active parent fields
+                    document.getElementById('parentName').required = false;
+                    document.getElementById('parentRank').required = false;
+                    document.getElementById('parentUnit').required = false;
+                    document.getElementById('parentEmail').required = false;
+                    document.getElementById('parentPhone').required = false;
+                    
+                    // Set required attributes for deceased parent fields
+                    document.getElementById('deceasedParentName').required = true;
+                    document.getElementById('deceasedParentRank').required = true;
+                    document.getElementById('deceasedParentUnit').required = true;
+                    document.getElementById('dateOfDeath').required = true;
+                    document.getElementById('guardianName').required = true;
+                    document.getElementById('guardianEmail').required = true;
+                    document.getElementById('guardianPhone').required = true;
+                    document.getElementById('guardianRelationship').required = true;
+                }
+            });
+        });
+        
+        // Navigation
+        navRegister.addEventListener('click', () => {
+            registerPage.classList.add('active');
+            adminPage.classList.remove('active');
+        });
+        
+        navAdmin.addEventListener('click', () => {
+            if (isLoggedIn) {
+                registerPage.classList.remove('active');
+                adminPage.classList.add('active');
+                updateAdminDashboard();
+            } else {
+                showLoginModal();
+            }
+        });
+        
+        loginBtn.addEventListener('click', showLoginModal);
+        
+        // Show login modal
+        function showLoginModal() {
+            loginModal.classList.add('active');
+            loginError.style.display = 'none';
+            adminLoginForm.reset();
+        }
+        
+        // Close login modal
+        closeLogin.addEventListener('click', () => {
+            loginModal.classList.remove('active');
+        });
+        
+        // Admin login form submission
+        adminLoginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                // Successful login
+                isLoggedIn = true;
+                localStorage.setItem('adminLoggedIn', 'true');
+                loginModal.classList.remove('active');
+                registerPage.classList.remove('active');
+                adminPage.classList.add('active');
+                updateAdminDashboard();
+                showNotification('Login successful!');
+            } else {
+                // Failed login
+                loginError.style.display = 'block';
+            }
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', () => {
+            isLoggedIn = false;
+            localStorage.setItem('adminLoggedIn', 'false');
+            registerPage.classList.add('active');
+            adminPage.classList.remove('active');
+            showNotification('You have been logged out.');
+        });
+        
+        // Form submission
+        registrationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get parent status
+            const parentStatus = document.querySelector('input[name="parentStatus"]:checked').value;
+            
+            // Get form values
+            const childFirstName = document.getElementById('childFirstName').value;
+            const childLastName = document.getElementById('childLastName').value;
+            const childDob = document.getElementById('childDob').value;
+            const childGender = document.getElementById('childGender').value;
+            const emergencyContact = document.getElementById('emergencyContact').value;
+            const medicalInfo = document.getElementById('medicalInfo').value;
+            
+            let registration = {
+                id: Date.now(),
+                childFirstName,
+                childLastName,
+                childDob,
+                childGender,
+                parentStatus,
+                emergencyContact,
+                medicalInfo,
+                registrationDate: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            // Add fields based on parent status
+            if (parentStatus === 'active') {
+                registration.parentName = document.getElementById('parentName').value;
+                registration.parentRank = document.getElementById('parentRank').value;
+                registration.parentUnit = document.getElementById('parentUnit').value;
+                registration.parentEmail = document.getElementById('parentEmail').value;
+                registration.parentPhone = document.getElementById('parentPhone').value;
+                registration.contactEmail = registration.parentEmail;
+                registration.contactPhone = registration.parentPhone;
+            } else {
+                registration.parentName = document.getElementById('deceasedParentName').value;
+                registration.parentRank = document.getElementById('deceasedParentRank').value;
+                registration.parentUnit = document.getElementById('deceasedParentUnit').value;
+                registration.dateOfDeath = document.getElementById('dateOfDeath').value;
+                registration.circumstances = document.getElementById('circumstances').value;
+                registration.guardianName = document.getElementById('guardianName').value;
+                registration.guardianEmail = document.getElementById('guardianEmail').value;
+                registration.guardianPhone = document.getElementById('guardianPhone').value;
+                registration.guardianRelationship = document.getElementById('guardianRelationship').value;
+                registration.contactEmail = registration.guardianEmail;
+                registration.contactPhone = registration.guardianPhone;
+            }
+            
+            // Add to registrations
+            registrations.push(registration);
+            
+            // Save to localStorage
+            localStorage.setItem('armyChildrenRegistrations', JSON.stringify(registrations));
+            
+            // Show notification
+            showNotification('Registration submitted successfully!');
+            
+            // Simulate email to admin (in a real app, this would be a server request)
+            simulateAdminEmail(registration);
+            
+            // Reset form
+            registrationForm.reset();
+            
+            // Reset to active parent by default
+            document.getElementById('parent-active').checked = true;
+            activeParentFields.style.display = 'block';
+            deceasedParentFields.style.display = 'none';
+        });
+        
+        // Export data as CSV
+        exportBtn.addEventListener('click', function() {
+            if (registrations.length === 0) {
+                showNotification('No data to export', 'error');
+                return;
+            }
+            
+            // Create CSV content
+            let csvContent = "Child Name,Date of Birth,Parent Status,Parent Name,Parent Rank,Parent Unit,Contact Email,Contact Phone,Registration Date\n";
+            
+            registrations.forEach(reg => {
+                const childName = `"${reg.childFirstName} ${reg.childLastName}"`;
+                const parentName = `"${reg.parentName}"`;
+                const parentUnit = `"${reg.parentUnit}"`;
+                
+                csvContent += `${childName},${reg.childDob},${reg.parentStatus},${parentName},${reg.parentRank},${parentUnit},${reg.contactEmail},${reg.contactPhone},${new Date(reg.registrationDate).toLocaleDateString()}\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'army_children_registrations.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Data exported successfully!');
+        });
+        
+        // Clear all data
+        clearBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to clear all registration data? This action cannot be undone.')) {
+                registrations = [];
+                localStorage.setItem('armyChildrenRegistrations', JSON.stringify(registrations));
+                updateAdminDashboard();
+                showNotification('All data cleared successfully!');
+            }
+        });
+        
+        // Update admin dashboard
+        function updateAdminDashboard() {
+            // Update stats
+            totalRegistrations.textContent = registrations.length;
+            
+            // Count active vs deceased parents
+            const activeCount = registrations.filter(reg => reg.parentStatus === 'active').length;
+            const deceasedCount = registrations.filter(reg => reg.parentStatus === 'deceased').length;
+            activeParents.textContent = activeCount;
+            deceasedParents.textContent = deceasedCount;
+            
+            // Count registrations from this month
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            const thisMonthCount = registrations.filter(reg => {
+                const regDate = new Date(reg.registrationDate);
+                return regDate.getMonth() === currentMonth && regDate.getFullYear() === currentYear;
+            }).length;
+            thisMonth.textContent = thisMonthCount;
+            
+            // Update table
+            registrationsTableBody.innerHTML = '';
+            
+            if (registrations.length === 0) {
+                registrationsTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No registrations found</td></tr>';
+                return;
+            }
+            
+            registrations.forEach(reg => {
+                const row = document.createElement('tr');
+                const statusClass = reg.parentStatus === 'active' ? 'status-active' : 'status-deceased';
+                const statusText = reg.parentStatus === 'active' ? 'Active' : 'Deceased';
+                
+                row.innerHTML = `
+                    <td>${reg.childFirstName} ${reg.childLastName}</td>
+                    <td>${reg.childDob}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>${reg.parentName}</td>
+                    <td>${reg.parentRank}</td>
+                    <td>${reg.contactEmail}<br>${reg.contactPhone}</td>
+                    <td>${new Date(reg.registrationDate).toLocaleDateString()}</td>
+                `;
+                registrationsTableBody.appendChild(row);
+            });
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.style.backgroundColor = type === 'error' ? 'var(--danger)' : 'var(--success)';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Simulate admin email (in a real app, this would be a server request)
+        function simulateAdminEmail(registration) {
+            console.log('SENDING EMAIL TO ADMIN:');
+            console.log('Subject: New Child Registration');
+            console.log(`Body: A new child registration has been submitted:
+            
+Child: ${registration.childFirstName} ${registration.childLastName}
+Parent Status: ${registration.parentStatus === 'active' ? 'Active Service' : 'Deceased'}
+Parent: ${registration.parentName} (${registration.parentRank})
+Unit: ${registration.parentUnit}
+Contact: ${registration.contactEmail} / ${registration.contactPhone}
+            
+Please review the registration in the admin panel.`);
+            
+            // In a real implementation, this would be an API call to send an email
+            // For example: fetch('/api/send-email', { method: 'POST', body: JSON.stringify(emailData) })
+        }
+        
+        // Initialize
+        updateAdminDashboard();
+    </script>
+</body>
+</html>
